@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Powerhouse</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.cdnfonts.com/css/greater-theory" rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/benzin" rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/rockybilly" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <header class="bmi-header">
+  <div class="bmi-vertical-words2">
+    <div>growth.</div>
+    <div>balance.</div>
+    <div>strength.</div>
+    </div>
+
+  <h1>powerhouse</h1>
+
+  <nav class="bmi-nav">
+    <a href="{{ url_for('home') }}">HOME</a>
+<a href="{{ url_for('bmi') }}">YOUR BMI</a>
+<a href="{{ url_for('select_goal') }}">CREATE A GOAL</a>
+<a href="{{ url_for('dashboard') }}">
+    <button class="bmi-profile-btn2">
+      <i data-lucide="user"></i>
+      PROFILE
+    </button>
+  </a>
+  </nav>
+</header>
+
+
+<div class="bmi-bg">
+
+<section class="bmi-section">
+  <div class="bmi-wrapper">
+    
+    <!-- Left Side: Form -->
+    <div class="bmi-inputs">
+      <h1 class="bmi-heading">BMI Calculator</h1>
+
+      <label for="bmi-weight">Weight (kg):</label>
+      <input type="number" id="bmi-weight" placeholder="Enter weight">
+
+      <label for="bmi-height">Height (cm):</label>
+      <input type="number" id="bmi-height" placeholder="Enter height">
+
+      <button onclick="calculateBMI()">Calculate BMI</button>
+    </div>
+
+    <!-- Divider -->
+    <div class="bmi-divider" aria-hidden="true"></div>
+
+    <!-- Right Side: Result + Categories -->
+    <div class="bmi-results">
+      <h2 id="bmi-result">Your BMI will appear here</h2>
+      <div id="bmi-recommendation" class="bmi-recommendation"></div>
+      <div id="bmi-note" class="bmi-note"></div>
+
+      <h2 class="bmi-cat-heading">BMI Categories</h2>
+      <ul class="bmi-cat-list">
+        <li><strong>Underweight:</strong> Below 18.5</li>
+        <li><strong>Normal weight:</strong> 18.5 – 24.9</li>
+        <li><strong>Overweight:</strong> 25 – 29.9</li>
+        <li><strong>Obesity:</strong> 30 and above</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+</div>
+
+    
+<hr>
+
+ <section class="site-footer">
+  <h1>powerhouse</h1>
+   
+  <div class="review-section">
+    <div class="review-heading">
+      <h2>How’s your experience?</h2>
+      <p>Write a review for us and share your feedback!</p>
+    </div>
+
+    <div class="review-form">
+     <form method="POST" action="/submit_review">
+
+  <!-- Hidden input for rating -->
+  <input type="hidden" id="rating-value" name="stars" value="0">
+
+
+  <label for="review-email"></label>
+      <div class="input-row">
+  <input type="email" name="email" value="{{ session.get('user_email', '') }}" placeholder="Enter your email">
+      </div>
+
+  <!-- Email (readonly since user is logged in) -->
+<label for="review-text"></label>
+      <div class="input-row">
+  <textarea name="review" placeholder="Write your review..." required></textarea>
+      </div>
+  <!-- Review -->
+
+  <!-- Star rating -->
+  <div class="star-rating">
+    <input type="radio" id="star5" name="star-radio" onclick="setRating(5)">
+    <label for="star5">★</label>
+
+    <input type="radio" id="star4" name="star-radio" onclick="setRating(4)">
+    <label for="star4">★</label>
+
+    <input type="radio" id="star3" name="star-radio" onclick="setRating(3)">
+    <label for="star3">★</label>
+
+    <input type="radio" id="star2" name="star-radio" onclick="setRating(2)">
+    <label for="star2">★</label>
+
+    <input type="radio" id="star1" name="star-radio" onclick="setRating(1)">
+    <label for="star1">★</label>
+  </div>
+
+  <button type="submit">Submit Review</button>
+</form>
+
+<script>
+function setRating(n) {
+  document.getElementById('rating-value').value = n;
+  console.log('Rating set to:', n); // Debug log
+}
+</script>
+</div>
+</div>
+</section>
+
+
+
+    <!-- Footer links -->
+    <div class="footer-links">
+  <a href="#">HOME</a>
+  <a href="{{ url_for('bmi') }}">CALCULATE YOUR BMI</a>
+  <a href="{{ url_for('dashboard') }}">CHECK PROGRESS</a>
+<a href="{{ url_for('view_reviews') }}">CHECK REVIEWS</a>
+<a href="{{ url_for('ouraim') }}">OUR GOAL</a>
+  
+</div>
+
+    <!-- Social icons -->
+    <div class="social-icons">
+        <a href="#"><i data-lucide="instagram"></i></a>
+  <a href="#"><i data-lucide="facebook"></i></a>
+  <a href="#"><i data-lucide="twitter"></i></a>
+  <a href="#"><i data-lucide="music-2"></i></a> <!-- TikTok alternative -->
+  <a href="#"><i data-lucide="youtube"></i></a>
+    </div>
+  
+  <div class="footer-bottom">
+  ©2025 powerhouse LLC. All rights reserved.
+</div>
+
+
+  <section>
+
+
+
+
+  <!-- JS -->
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

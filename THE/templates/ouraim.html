@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Powerhouse – Our Aim</title>
+
+<!-- Lucide Icons -->
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<!-- Fonts -->
+<link href="https://fonts.cdnfonts.com/css/benzin" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+/* ===== Rockybilly ===== */
+@font-face { 
+  font-family: 'Rockybilly'; 
+  src: url('/static/fonts/rockybilly.regular.ttf') format('truetype'); 
+  font-weight: 400; 
+  font-style: normal; 
+}
+
+
+
+@font-face { 
+  font-family: 'Benzin'; 
+  src: url('/static/fonts/benzin-regular.ttf') format('truetype'); 
+  font-weight: 400; 
+  font-style: normal; 
+} 
+
+@font-face { 
+  font-family: 'Benzin'; 
+  src: url('/static/fonts/benzin-bold.ttf') format('truetype'); 
+  font-weight: 700; 
+  font-style: normal; 
+}
+
+/* ===== OUR AIM PAGE ===== */
+.ouraim-page {
+    margin: 0;
+    background: black;
+    font-family: 'Benzin', 'Poppins', sans-serif;
+    color: #fff;
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* ===== LEFT STACK WORDS ===== */
+.ouraim-page .ouraim-left-words {
+    position: fixed;
+    left: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    font-size: 17rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.08);
+    line-height: 14rem;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+}
+
+/* ===== PAGE HEADER ===== */
+.ouraim-page .ouraim-head-wrapper {
+    margin: 90px auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.ouraim-page .ouraim-big-title {
+    color: rgb(239, 65, 65);
+    font-size: 5rem;
+    font-weight: 900;
+    margin-bottom: 10px;
+    z-index: 1;
+    position: relative;
+}
+
+.ouraim-page .ouraim-sub-title {
+    font-size: 1.8rem;
+    opacity: 0.6;
+    color: #fff;
+    max-width: 600px;
+    z-index: 1;
+    position: relative;
+}
+
+/* ===== SECTIONS ===== */
+.ouraim-page .ouraim-section {
+    padding: 90px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 120px;
+    position: relative;
+    cursor: pointer;
+    transition: .35s ease;
+    opacity: 0;
+    transform: translateY(60px);
+    z-index: 1;
+}
+
+.ouraim-page .ouraim-section.appear {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.ouraim-page .ouraim-section:hover {
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(6px);
+    box-shadow: 0px 0px 20px rgba(255,255,255,0.05);
+}
+
+/* ===== PARALLAX NUMBERS ===== */
+.ouraim-page .ouraim-number {
+    font-size: 18vw;
+    font-weight: 700;
+    color: rgb(239, 65, 65);
+    position: absolute;
+    left: -20px;
+    top: 50%;
+    transform: translateY(-50%);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+    transition: transform .35s ease;
+    z-index: 0;
+}
+
+/* ===== CONTENT BLOCK ===== */
+.ouraim-page .ouraim-content {
+    max-width: 520px;
+    margin-left: 260px;
+    position: relative;
+    z-index: 1;
+}
+
+.ouraim-page .ouraim-title {
+    font-size: 2.1rem;
+    letter-spacing: 0.08rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ouraim-page .ouraim-title svg {
+    stroke: #fff;
+    opacity: 1;
+    width: 28px;
+    height: 28px;
+}
+
+/* ===== ACCORDION TEXT - FIXED ===== */
+.ouraim-page .ouraim-text {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.5s ease, opacity 0.5s ease, margin-top 0.3s ease;
+    opacity: 0;
+    margin-top: 0;
+}
+
+.ouraim-page .ouraim-text-inner {
+    overflow: hidden;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: rgba(255,255,255,0.88);
+}
+
+.ouraim-page .ouraim-section.open .ouraim-text {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    margin-top: 14px;
+}
+
+/* ===== ICON BUTTON ===== */
+.ouraim-page .ouraim-icon-btn {
+    margin-right: 45px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: .25s ease;
+    z-index: 1;
+    flex-shrink: 0;
+}
+
+.ouraim-page .ouraim-section.open .ouraim-icon-btn {
+    background: rgba(255,255,255,0.35);
+}
+
+.ouraim-page .ouraim-icon-btn svg {
+    stroke: #fff;
+    width: 22px;
+    height: 22px;
+}
+
+/* ===== HOME BUTTON ===== */
+.ouraim-page .ouraim-home-btn {
+    width: fit-content;
+    margin: 90px auto;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.15rem;
+    cursor: pointer;
+    color: #fff;
+    position: relative;
+    text-transform: uppercase;
+}
+
+.ouraim-page .ouraim-home-btn::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: -6px;
+    height: 2.5px;
+    width: 0%;
+    border-radius: 4px;
+    background: rgb(239, 65, 65);
+    transition: width .3s ease;
+}
+
+.ouraim-page .ouraim-home-btn:hover {
+    color: rgb(239, 65, 65);
+}
+
+.ouraim-page .ouraim-home-btn:hover::after {
+    width: 100%;
+}
+
+/* ===== RESPONSIVE ADJUSTMENTS ===== */
+@media (max-width: 1200px) {
+    .ouraim-page .ouraim-left-words {
+        font-size: 10rem;
+        line-height: 8rem;
+    }
+
+    .ouraim-page .ouraim-content {
+        margin-left: 180px;
+    }
+}
+
+@media (max-width: 768px) {
+    .ouraim-page .ouraim-left-words {
+        display: none;
+    }
+
+    .ouraim-page .ouraim-section {
+        padding-left: 20px;
+    }
+
+    .ouraim-page .ouraim-content {
+        margin-left: 0;
+        padding: 0 20px;
+    }
+
+    .ouraim-page .ouraim-big-title {
+        font-size: 3rem;
+    }
+
+    .ouraim-page .ouraim-sub-title {
+        font-size: 1.2rem;
+        padding: 0 20px;
+    }
+
+    .ouraim-page .ouraim-number {
+        font-size: 25vw;
+    }
+}
+</style>
+
+</head>
+<body>
+<div class="ouraim-page">
+
+<!-- ========== LEFT SIDE WORDS ========= -->
+<div class="ouraim-left-words">
+    <div>growth.</div>
+    <div>balance.</div>
+    <div>strength.</div>
+</div>
+
+<!-- ========== HEADER ========= -->
+<div class="ouraim-head-wrapper">
+    <h1 class="ouraim-big-title">POWERHOUSE</h1>
+    <p class="ouraim-sub-title">
+        Our mission is to empower every individual to unlock their full physical potential.
+    </p>
+</div>
+
+<!-- ========== 01 ========= -->
+<div class="ouraim-section open">
+    <div class="ouraim-number">01</div>
+    <div class="ouraim-content">
+        <h2 class="ouraim-title">
+            <i data-lucide="dumbbell"></i> FITNESS IS A LIFESTYLE
+        </h2>
+        <div class="ouraim-text">
+            <div class="ouraim-text-inner">
+                Fitness is not just about lifting heavier weights or following strict diets.
+                It's about transforming your lifestyle, mindset, and confidence.
+                We build a community where fitness is accessible, enjoyable, and deeply personal.
+            </div>
+        </div>
+    </div>
+    <div class="ouraim-icon-btn"><i data-lucide="minus"></i></div>
+</div>
+
+<!-- ========== 02 ========= -->
+<div class="ouraim-section">
+    <div class="ouraim-number">02</div>
+    <div class="ouraim-content">
+        <h2 class="ouraim-title">
+            <i data-lucide="target"></i> TAILORED TOOLS FOR GROWTH
+        </h2>
+        <div class="ouraim-text">
+            <div class="ouraim-text-inner">
+                Powerhouse gives you curated workouts, balanced meal plans,
+                recovery techniques, and expert advice — designed to help
+                you thrive, not just survive.
+            </div>
+        </div>
+    </div>
+    <div class="ouraim-icon-btn"><i data-lucide="plus"></i></div>
+</div>
+
+<!-- ========== 03 ========= -->
+<div class="ouraim-section">
+    <div class="ouraim-number">03</div>
+    <div class="ouraim-content">
+        <h2 class="ouraim-title">
+            <i data-lucide="compass"></i> EVERY JOURNEY IS RESPECTED
+        </h2>
+        <div class="ouraim-text">
+            <div class="ouraim-text-inner">
+                Fitness isn't one-size-fits-all. Every body is unique, every goal different.
+                We meet you where you are and guide you step-by-step toward your vision.
+            </div>
+        </div>
+    </div>
+    <div class="ouraim-icon-btn"><i data-lucide="plus"></i></div>
+</div>
+
+<!-- ========== 04 ========= -->
+<div class="ouraim-section">
+    <div class="ouraim-number">04</div>
+    <div class="ouraim-content">
+        <h2 class="ouraim-title">
+            <i data-lucide="users"></i> BUILT FOR EVERY BODY
+        </h2>
+        <div class="ouraim-text">
+            <div class="ouraim-text-inner">
+                Fitness is for everyone — no matter your age, body type,
+                background, or starting point. We adapt to your journey,
+                not the other way around.
+            </div>
+        </div>
+    </div>
+    <div class="ouraim-icon-btn"><i data-lucide="plus"></i></div>
+</div>
+
+<a href="{{ url_for('home') }}" class="ouraim-home-btn">
+    HOME
+</a>
+
+</div>
+
+<script>
+/* ===== INIT LUCIDE ICONS ===== */
+document.addEventListener('DOMContentLoaded', () => {
+    lucide.createIcons();
+});
+
+/* ===== ACCORDION ===== */
+document.querySelectorAll(".ouraim-page .ouraim-section").forEach(section => {
+    const btn = section.querySelector(".ouraim-icon-btn");
+    
+    section.addEventListener("click", () => {
+        // Close other sections
+        document.querySelectorAll(".ouraim-page .ouraim-section").forEach(s => {
+            if(s !== section) {
+                s.classList.remove("open");
+                const plusIcon = s.querySelector(".ouraim-icon-btn");
+                plusIcon.innerHTML = '<i data-lucide="plus"></i>';
+            }
+        });
+
+        // Toggle current section
+        section.classList.toggle("open");
+        const isOpen = section.classList.contains("open");
+        btn.innerHTML = isOpen
+            ? '<i data-lucide="minus"></i>'
+            : '<i data-lucide="plus"></i>';
+
+        // Re-initialize icons after changing HTML
+        lucide.createIcons();
+    });
+});
+
+/* ===== SCROLL REVEAL ===== */
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting){
+            entry.target.classList.add("appear");
+        }
+    });
+}, { threshold: 0.2 });
+
+document.querySelectorAll(".ouraim-page .ouraim-section").forEach(el => observer.observe(el));
+
+/* ===== PARALLAX NUMBERS ===== */
+window.addEventListener('scroll', () => {
+    document.querySelectorAll('.ouraim-page .ouraim-number').forEach(num => {
+        const rect = num.closest('.ouraim-section').getBoundingClientRect();
+        const offset = rect.top * 0.15;
+        num.style.transform = `translateY(calc(-50% + ${offset}px))`;
+    });
+});
+</script>
+
+</body>
+</html>

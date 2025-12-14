@@ -1,0 +1,72 @@
+<!--
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In / Sign Up</title>
+  <link href="https://fonts.cdnfonts.com/css/rockybilly" rel="stylesheet">
+
+  <link href="https://fonts.cdnfonts.com/css/benzin" rel="stylesheet">
+  </head>
+
+    <link rel="stylesheet" href="styles.css">
+
+  </style>
+</head>
+<body>
+
+  <div class="auth-wrapper">
+    <h2 class="auth-heading">powerhouse</h2>
+
+    <div class="auth-card">
+      <h2 class="auth-title" id="formTitle">Sign In</h2>
+      <div class="auth-row" id="signInForm">
+        <div class="auth-form">
+          <input type="email" placeholder="Email" required>
+          <input type="password" placeholder="Password" required>
+          <button>Sign In</button>
+        </div>
+      </div>
+
+      <div class="auth-row" id="signUpForm" style="display: none;">
+        <div class="auth-form">
+          <input type="text" placeholder="Name" required>
+<input type="email" placeholder="Email" required>
+<input type="password" placeholder="Password" required>
+<input type="password" placeholder="Confirm Password" required>
+<input type="text" placeholder="Weight" required>
+<input type="text" placeholder="Height" required>
+
+          <button>Sign Up</button>
+        </div>
+      </div>
+
+      <span class="toggle-link" onclick="toggleForms()">Don't have an account? Sign Up</span>
+    </div>
+  </div>
+
+  <script>
+    function toggleForms() {
+      const signInForm = document.getElementById('signInForm');
+      const signUpForm = document.getElementById('signUpForm');
+      const toggleLink = document.querySelector('.toggle-link');
+      const formTitle = document.getElementById('formTitle');
+
+      if (signInForm.style.display === "none") {
+        signInForm.style.display = "flex";
+        signUpForm.style.display = "none";
+        toggleLink.innerText = "Don't have an account? Sign Up";
+        formTitle.innerText = "Sign In";
+      } else {
+        signInForm.style.display = "none";
+        signUpForm.style.display = "flex";
+        toggleLink.innerText = "Already have an account? Sign In";
+        formTitle.innerText = "Sign Up";
+      }
+    }
+  </script>
+
+</body>
+</html>
+*/ -->

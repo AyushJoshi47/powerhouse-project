@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Powerhouse</title>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Fonts -->
+  <link href="https://fonts.cdnfonts.com/css/angelos-personal-use" rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/greater-theory" rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/benzin" rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/rockybilly" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+
+<div class="hero">
+
+  <video autoplay muted loop>
+        <source src="{{ url_for('static', filename='videos/video.mp4') }}" type="video/mp4">
+    </video>
+
+  <header>
+    <div class="vertical-words">
+      <div>growth.</div>
+      <div>balance.</div>
+      <div>strength.</div>
+    </div>
+
+    <h1>powerhouse</h1>
+
+    <nav>
+      <a href="{{ url_for('home') }}">HOME</a>
+<a href="{{ url_for('bmi') }}">YOUR BMI</a>
+<a href="{{ url_for('select_goal') }}">CREATE A GOAL</a>
+
+     {% if session.logged_in %}
+  <a href="{{ url_for('dashboard') }}">
+    <button class="bmi-profile-btn2">
+      <i data-lucide="user"></i>
+      PROFILE
+    </button>
+  </a>
+{% else %}
+  <button class="profile-btn" id="openModal">
+    SIGN UP
+  </button>
+{% endif %}
+
+    </nav>
+
+    <div class="modal" id="authModal">
+      <div class="modal-wrapper">
+        <h2 id="formTitle" class="form-heading">Sign Up</h2>
+
+        <div class="modal-content">
+          <span class="close-btn" id="closeModal">
+            <i data-lucide="x"></i>
+          </span>
+
+          <!-- Sign Up Form -->
+          <div class="form-box" id="signupForm">
+            <input type="text" placeholder="Full Name">
+            <input type="email" placeholder="Email">
+            <input type="password" placeholder="Password">
+            <input type="password" placeholder="Confirm Password">
+            <input type="tel" placeholder="Phone Number">
+            <input type="number" placeholder="Height (cm)">
+            <input type="number" placeholder="Weight (kg)">
+            <button>Register</button>
+            <div class="toggle-link">
+              Already a user? <a id="toSignin">Sign In</a>
+            </div>
+          </div>
+
+          <!-- Sign In Form -->
+          <div class="form-box" id="signinForm">
+            <input type="email" placeholder="Email">
+            <input type="password" placeholder="Password">
+            <button>Login</button>
+            <div class="toggle-link">
+              New here? <a id="toSignup">Sign Up</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="content">
+    <h2>Transform Your <br> Fitness Journey</h2>
+    <p>Join thousands of users who have already started their fitness transformation with Powerhouse.</p>
+
+    <div class="scroller">
+      <span>Personalized workouts, nutrition plans, and progress tracking. Your complete fitness companion.</span>
+    </div>
+  </div>
+</div>
+
+<div class="after-content">
+  <div class="badge">
+    <i data-lucide="biceps-flexed"></i>
+    <span>Complete Fitness Solution</span>
+  </div>
+  <h2>Everything You Need to Transform Your Body</h2>
+  <p>Discover our comprehensive suite of fitness tools designed to guide you through every step of your transformation journey.</p>
+</div>
+
+<section class="cards-wrapper">
+  <div class="cards-heading">
+    <h2>Fuel. Train. Transform.</h2>
+    <p>The three pillars of your fitness journey — nutrition, workouts, and progress tracking.</p>
+  </div>
+
+  <div class="cards-section">
+    <div class="card">
+      <img src="{{ url_for('static', filename='images/bowlb.png') }}" alt="Before" class="img-before">
+      <img src="{{ url_for('static', filename='images/bowla.png') }}" alt="After" class="img-after">
+      <h3>Nutrition</h3>
+      <p>Follow balanced meal plans curated by experts to fuel your transformation journey.</p>
+    </div>
+
+    <div class="card">
+      <img src="{{ url_for('static', filename='images/gymb.png') }}" alt="Before" class="img-before">
+      <img src="{{ url_for('static', filename='images/gyma.png') }}" alt="After" class="img-after">
+      <h3>Workout</h3>
+      <p>Build strength with tailored workout routines.</p>
+    </div>
+
+    <div class="card">
+      <img src="{{ url_for('static', filename='images/progressbefore.png') }}" alt="Before" class="img-before">
+      <img src="{{ url_for('static', filename='images/progressafter.png') }}" alt="After" class="img-after">
+      <h3>Progress</h3>
+      <p>Track your journey and celebrate milestones.</p>
+    </div>
+  </div>
+
+<section class="features-section">
+  <div class="features-heading">
+    <h2>Tools That Power Your Transformation</h2>
+    <p>Smart features built to keep you on track and motivated.</p>
+  </div>
+
+  <div class="features-list">
+    <div class="feature personal-dashboard">
+      <i data-lucide="monitor"></i>
+      <h3>PERSONAL DASHBOARD</h3>
+      <p>Get a comprehensive overview of your fitness journey with real-time stats, progress tracking, and personalized insights.</p>
+      
+      <div class="feature-content">
+        <div class="feature-bullets">
+          <ul class="row">
+            <li>Real-time Stats</li>
+            <li>Progress Tracking</li>
+            <li>Achievement System</li>
+          </ul>
+
+          <ul class="row">
+            <li>Goal Monitoring</li>
+            <li>Explore Personal Dashboard</li>
+          </ul>
+
+          <div class="personal-dashboard-button">
+            <button>
+              Explore Dashboard
+              <i data-lucide="arrow-right"></i>
+            </button>
+          </div>
+
+          <div class="image">
+            <img src="{{ url_for('static', filename='images/mac.png') }}" alt="Mac Image">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="custom-diet">
+    <div class="left">
+      <i data-lucide="utensils"></i>
+      <h3>CUSTOM<br>DIET<br>PLANS</h3>
+      <p>Fuel your transformation with nutrition designed for your unique lifestyle with balanced meals and tracking.</p>
+    </div>
+
+    <div class="center">
+      <img src="{{ url_for('static', filename='images/diet.jpg') }}" alt="Diet Plan Image">
+    </div>
+
+    <div class="right">
+      <ul>
+        <li> Personalized Meal Plans</li>
+        <li> Calorie & Macro Tracking</li>
+        <li> Expert Nutrition Guidance</li>
+        <li> Healthy Recipe Suggestions</li>
+        <li> Healthy Plate</li>
+      </ul>
+      <button class="diet-btn">
+        Explore Diet Plans 
+        <i data-lucide="arrow-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="features-list">
+    <div class="feature workouts">
+      <i data-lucide="dumbbell"></i>
+      <i data-lucide="biceps-flexed"></i>
+      <h3>WORKOUTS MADE FOR YOU</h3>
+      <p>SIMPLE, CLEAR AND PERSONAL</p>
+      
+      <div class="feature-content">
+        <div class="feature-bullets">
+          <ul class="row">
+            <li>Customized Routines</li>
+            <li>Flexible Intensity Levels</li>
+            <li>Anywhere, Anytime Workouts</li>
+          </ul>
+
+          <ul class="row">
+            <li>Adaptive Progression</li>
+            <li>Strength, Cardio & Mobility</li>
+          </ul>
+
+          <div class="workouts-button">
+            <button>
+              Explore Workouts
+              <i data-lucide="arrow-right"></i>
+            </button>
+          </div>
+
+          <div class="image">
+            <img src="{{ url_for('static', filename='images/work.png') }}" alt="Workout Illustration">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="split-section">
+  <div class="text-content">
+    <h1>
+      TRACK
+      YOUR <BR>powerhouse®<br>
+      TRANSFORMATION
+    </h1>
+    <p>
+      <strong>Visualize Your Success, fam!</strong> 
+      Stay motivated with visual progress indicators and milestone rewards.
+    </p>
+  </div>
+
+  <div class="image-content">
+    <img src="{{ url_for('static', filename='images/your.png') }}" alt="Ghost App">
+  </div>
+</section>
+
+<hr>
+
+<section class="site-footer">
+  <h1>powerhouse</h1>
+   
+  <div class="review-section">
+    <div class="review-heading">
+      <h2>How’s your experience?</h2>
+      <p>Write a review for us and share your feedback!</p>
+    </div>
+
+    <div class="review-form">
+     <form method="POST" action="/submit_review">
+
+  <!-- Hidden input for rating -->
+  <input type="hidden" id="rating-value" name="stars" value="0">
+
+
+  <label for="review-email"></label>
+      <div class="input-row">
+  <input type="email" name="email" value="{{ session.get('user_email', '') }}" placeholder="Enter your email">
+      </div>
+
+  <!-- Email (readonly since user is logged in) -->
+<label for="review-text"></label>
+      <div class="input-row">
+  <textarea name="review" placeholder="Write your review..." required></textarea>
+      </div>
+  <!-- Review -->
+
+  <!-- Star rating -->
+  <div class="star-rating">
+    <input type="radio" id="star5" name="star-radio" onclick="setRating(5)">
+    <label for="star5">★</label>
+
+    <input type="radio" id="star4" name="star-radio" onclick="setRating(4)">
+    <label for="star4">★</label>
+
+    <input type="radio" id="star3" name="star-radio" onclick="setRating(3)">
+    <label for="star3">★</label>
+
+    <input type="radio" id="star2" name="star-radio" onclick="setRating(2)">
+    <label for="star2">★</label>
+
+    <input type="radio" id="star1" name="star-radio" onclick="setRating(1)">
+    <label for="star1">★</label>
+  </div>
+
+  <button type="submit">Submit Review</button>
+</form>
+
+<script>
+function setRating(n) {
+  document.getElementById('rating-value').value = n;
+  console.log('Rating set to:', n); // Debug log
+}
+</script>
+</div>
+</div>
+</section>
+
+
+
+<div class="footer-links">
+  <a href="{{ url_for('home') }}">HOME</a>
+  <a href="{{ url_for('bmi') }}">CALCULATE YOUR BMI</a>
+  <a href="{{ url_for('dashboard') }}">CHECK PROGRESS</a>
+<a href="{{ url_for('view_reviews') }}">CHECK REVIEWS</a>
+<a href="{{ url_for('ouraim') }}">OUR GOAL</a>
+  
+</div>
+
+<div class="social-icons">
+  <a href="#"><i data-lucide="instagram"></i></a>
+  <a href="#"><i data-lucide="facebook"></i></a>
+  <a href="#"><i data-lucide="twitter"></i></a>
+  <a href="#"><i data-lucide="music-2"></i></a>
+  <a href="#"><i data-lucide="youtube"></i></a>
+</div>
+
+<div class="footer-bottom">
+  ©2025 powerhouse LLC. All rights reserved.
+</div>
+
+
+  <!-- JS -->
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

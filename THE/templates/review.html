@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Reviews</title>
+<script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Fonts -->
+  <link href="https://fonts.cdnfonts.com/css/angelos-personal-use" rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/greater-theory" rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/benzin" rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/rockybilly" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+     <header class="bmi-header">
+  <div class="bmi-vertical-words2">
+    <div>growth.</div>
+    <div>balance.</div>
+    <div>strength.</div>
+  </div>
+
+  <h1>powerhouse</h1>
+<nav>
+  <a href="{{ url_for('home') }}">HOME</a>
+<a href="{{ url_for('bmi') }}">YOUR BMI</a>
+<a href="{{ url_for('select_goal') }}">CREATE A GOAL</a>
+  <a href="{{ url_for('dashboard') }}">
+    <button class="bmi-profile-btn2">
+      <i data-lucide="user"></i>
+      PROFILE
+    </button>
+  </a>
+  </nav>
+</header>
+<div class="myreviews">
+  <h2>Our Reviews</h2>
+
+</div>
+
+<div class="reviews-container">
+    {% if reviews %}
+        {% for review in reviews %}
+        <div class="review-card">
+            <div class="review-card-inner">
+    <div class="review-header">
+        <div class="user-icon">
+            <i data-lucide="user" size="24"></i>
+        </div>
+        <div class="user-info">
+            <h3>{{ user['full_name'] }}</h3>
+            <div class="review-stars">
+                <i data-lucide="star" size="16" fill="currentColor"></i>
+                <span class="stars-wrapper">
+                    {{ '★' * review['stars'] }}{{ '☆' * (5 - review['stars']) }}
+                </span>
+            </div>
+        </div>
+    </div>
+    
+    <p class="review-text">
+        <i data-lucide="quote" size="20" class="quote-icon"></i>
+        {{ review['review'] }}
+    </p>
+    
+    <div class="review-footer">
+        <i data-lucide="calendar" size="14"></i>
+        <span>{{ review['created_at'].strftime('%B %d, %Y at %I:%M %p') }}</span>
+    </div>
+</div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty-state">
+            <h3>No reviews yet</h3>
+            <p>You haven't written any reviews yet.</p>
+        </div>
+    {% endif %}
+</div>
+
+<a href="{{ url_for('home') }}" class="back-btn">
+    Go to Homepage
+</a>
+
+
+<section class="site-footer">
+  <h1>powerhouse</h1>
+</section>
+
+
+
+<div class="footer-links">
+  <a href="#">HOME</a>
+  <a href="{{ url_for('bmi') }}">CALCULATE YOUR BMI</a>
+  <a href="{{ url_for('dashboard') }}">CHECK PROGRESS</a>
+<a href="{{ url_for('view_reviews') }}">CHECK REVIEWS</a>
+<a href="{{ url_for('ouraim') }}">OUR GOAL</a>
+  
+</div>
+
+<div class="social-icons">
+  <a href="#"><i data-lucide="instagram"></i></a>
+  <a href="#"><i data-lucide="facebook"></i></a>
+  <a href="#"><i data-lucide="twitter"></i></a>
+  <a href="#"><i data-lucide="music-2"></i></a>
+  <a href="#"><i data-lucide="youtube"></i></a>
+</div>
+
+<div class="footer-bottom">
+  ©2025 powerhouse LLC. All rights reserved.
+</div>
+
+<section>
+  <!-- JS -->
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

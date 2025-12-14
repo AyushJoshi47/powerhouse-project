@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Powerhouse</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.cdnfonts.com/css/greater-theory" rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/benzin" rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/rockybilly" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <header class="bmi-header">
+  <div class="bmi-vertical-words2">
+    <div>growth.</div>
+    <div>balance.</div>
+    <div>strength.</div>
+  </div>
+
+  <h1>powerhouse</h1>
+
+  <nav class="bmi-nav">
+    <a href="{{ url_for('home') }}">HOME</a>
+<a href="{{ url_for('bmi') }}">YOUR BMI</a>
+<a href="{{ url_for('select_goal') }}">CREATE A GOAL</a>
+<a href="{{ url_for('dashboard') }}">
+    <button class="bmi-profile-btn2">
+      <i data-lucide="user"></i>
+      PROFILE
+    </button>
+  </a>
+  </nav>
+</header>
+
+
+
+<div class="select_goal_wrapper">
+    <div class="select_goal_container">
+        <div class="select_goal_header">
+            <h1 class="select_goal_title">🏋️ Set Your Fitness Goal</h1>
+            <p class="select_goal_subtitle">Let's create your personalized fitness plan</p>
+        </div>
+
+        <div class="select_goal_progress">
+            <div class="select_goal_progress_step active" data-step="1"></div>
+            <div class="select_goal_progress_step" data-step="2"></div>
+            <div class="select_goal_progress_step" data-step="3"></div>
+            <div class="select_goal_progress_step" data-step="4"></div>
+            <div class="select_goal_progress_step" data-step="5"></div>
+        </div>
+
+        <!-- Step 1: Measurements -->
+        <div class="select_goal_step active" data-step="1">
+            <h2 class="select_goal_step_header">📏 Your Measurements</h2>
+            <div class="select_goal_input_group">
+                <label class="select_goal_label">Weight (kg)</label>
+                <input type="number" class="select_goal_input" id="select_goal_weight" 
+                       placeholder="Enter your weight" min="30" max="200" step="0.1" 
+                       value="{{ user.weight if user.weight else '' }}">
+            </div>
+            <div class="select_goal_input_group">
+                <label class="select_goal_label">Height (cm)</label>
+                <input type="number" class="select_goal_input" id="select_goal_height" 
+                       placeholder="Enter your height" min="100" max="250" step="0.1"
+                       value="{{ user.height if user.height else '' }}">
+            </div>
+            <div class="select_goal_buttons">
+                <button class="select_goal_button select_goal_button_primary" onclick="nextStep()">
+                    Next →
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 2: Goal Selection -->
+        <div class="select_goal_step" data-step="2">
+            <h2 class="select_goal_step_header">🎯 Select Your Goal</h2>
+            <div class="select_goal_options">
+                <div class="select_goal_option" onclick="selectGoal('weight_gain')">
+                    <div class="select_goal_option_icon">💪</div>
+                    <div class="select_goal_option_title">Weight Gain</div>
+                    <div class="select_goal_option_desc">Build muscle and increase mass</div>
+                </div>
+                <div class="select_goal_option" onclick="selectGoal('lose_fat')">
+                    <div class="select_goal_option_icon">🔥</div>
+                    <div class="select_goal_option_title">Lose Fat</div>
+                    <div class="select_goal_option_desc">Burn fat and get lean</div>
+                </div>
+                <div class="select_goal_option" onclick="selectGoal('general_fitness')">
+                    <div class="select_goal_option_icon">⚡</div>
+                    <div class="select_goal_option_title">General Fitness</div>
+                    <div class="select_goal_option_desc">Overall health and wellness</div>
+                </div>
+            </div>
+            <div class="select_goal_buttons">
+                <button class="select_goal_button select_goal_button_secondary" onclick="prevStep()">
+                    ← Back
+                </button>
+                <button class="select_goal_button select_goal_button_primary" onclick="nextStep()" id="goal_next_btn" disabled>
+                    Next →
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 3: Intensity Selection -->
+        <div class="select_goal_step" data-step="3">
+            <h2 class="select_goal_step_header">⚡ Choose Your Intensity</h2>
+            <div class="select_goal_options">
+                <div class="select_goal_option" onclick="selectIntensity('beginner')">
+                    <div class="select_goal_option_icon">🌱</div>
+                    <div class="select_goal_option_title">Beginner</div>
+                    <div class="select_goal_option_desc">New to fitness training</div>
+                </div>
+                <div class="select_goal_option" onclick="selectIntensity('intermediate')">
+                    <div class="select_goal_option_icon">🚀</div>
+                    <div class="select_goal_option_title">Intermediate</div>
+                    <div class="select_goal_option_desc">Regular training experience</div>
+                </div>
+                <div class="select_goal_option" onclick="selectIntensity('advanced')">
+                    <div class="select_goal_option_icon">💥</div>
+                    <div class="select_goal_option_title">Advanced</div>
+                    <div class="select_goal_option_desc">Experienced athlete</div>
+                </div>
+            </div>
+            <div class="select_goal_buttons">
+                <button class="select_goal_button select_goal_button_secondary" onclick="prevStep()">
+                    ← Back
+                </button>
+                <button class="select_goal_button select_goal_button_primary" onclick="loadPlan()" id="intensity_next_btn" disabled>
+                    View Plan →
+                </button>
+            </div>
+        </div>
+
+        <!-- Loading -->
+        <div class="select_goal_loading" id="loading">
+            <div class="select_goal_spinner"></div>
+            <p>Loading your personalized plan...</p>
+        </div>
+
+        <!-- Step 4: Plan Display -->
+        <div class="select_goal_step" data-step="4">
+            <h2 class="select_goal_step_header">📋 Your Personalized Plan</h2>
+            <div class="select_goal_plan_display" id="plan_display">
+                <!-- Plan will be loaded here -->
+            </div>
+            <div class="select_goal_buttons">
+                <button class="select_goal_button select_goal_button_secondary" onclick="prevStep()">
+                    ← Back
+                </button>
+                <button class="select_goal_button select_goal_button_primary" onclick="nextStep()">
+                    Continue →
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 5: Goal Details -->
+        <div class="select_goal_step" data-step="5">
+            <h2 class="select_goal_step_header">✍️ Name Your Goal</h2>
+            <div class="select_goal_final_input">
+                <label class="select_goal_label">Goal Title</label>
+                <input type="text" class="select_goal_input" id="select_goal_title" 
+                       placeholder="e.g., Summer Shred 2025">
+            </div>
+            <div class="select_goal_final_input">
+                <label class="select_goal_label">Duration (weeks)</label>
+                <input type="number" class="select_goal_input" id="select_goal_duration" 
+                       placeholder="e.g., 12" min="1" max="52" value="12">
+            </div>
+            <div class="select_goal_buttons">
+                <button class="select_goal_button select_goal_button_secondary" onclick="prevStep()">
+                    ← Back
+                </button>
+                <button class="select_goal_button select_goal_button_primary" onclick="saveGoal()">
+                    Save Goal ✓
+                </button>
+            </div>
+        </div>
+    </div>
+    </div>
+
+
+    
+<hr>
+
+ <section class="site-footer">
+  <h1>powerhouse</h1>
+   
+  <div class="review-section">
+    <div class="review-heading">
+      <h2>How’s your experience?</h2>
+      <p>Write a review for us and share your feedback!</p>
+    </div>
+
+    <div class="review-form">
+     <form method="POST" action="/submit_review">
+
+  <!-- Hidden input for rating -->
+  <input type="hidden" id="rating-value" name="stars" value="0">
+
+
+  <label for="review-email"></label>
+      <div class="input-row">
+  <input type="email" name="email" value="{{ session.get('user_email', '') }}" placeholder="Enter your email">
+      </div>
+
+  <!-- Email (readonly since user is logged in) -->
+<label for="review-text"></label>
+      <div class="input-row">
+  <textarea name="review" placeholder="Write your review..." required></textarea>
+      </div>
+  <!-- Review -->
+
+  <!-- Star rating -->
+  <div class="star-rating">
+    <input type="radio" id="star5" name="star-radio" onclick="setRating(5)">
+    <label for="star5">★</label>
+
+    <input type="radio" id="star4" name="star-radio" onclick="setRating(4)">
+    <label for="star4">★</label>
+
+    <input type="radio" id="star3" name="star-radio" onclick="setRating(3)">
+    <label for="star3">★</label>
+
+    <input type="radio" id="star2" name="star-radio" onclick="setRating(2)">
+    <label for="star2">★</label>
+
+    <input type="radio" id="star1" name="star-radio" onclick="setRating(1)">
+    <label for="star1">★</label>
+  </div>
+
+  <button type="submit">Submit Review</button>
+</form>
+
+<script>
+function setRating(n) {
+  document.getElementById('rating-value').value = n;
+  console.log('Rating set to:', n); // Debug log
+}
+</script>
+</div>
+</div>
+</section>
+
+
+
+    <!-- Footer links -->
+    <div class="footer-links">
+  <a href="#">HOME</a>
+  <a href="{{ url_for('bmi') }}">CALCULATE YOUR BMI</a>
+  <a href="{{ url_for('dashboard') }}">CHECK PROGRESS</a>
+<a href="{{ url_for('view_reviews') }}">CHECK REVIEWS</a>
+<a href="{{ url_for('ouraim') }}">OUR GOAL</a>
+  
+</div>
+
+    <!-- Social icons -->
+    <div class="social-icons">
+        <a href="#"><i data-lucide="instagram"></i></a>
+  <a href="#"><i data-lucide="facebook"></i></a>
+  <a href="#"><i data-lucide="twitter"></i></a>
+  <a href="#"><i data-lucide="music-2"></i></a> <!-- TikTok alternative -->
+  <a href="#"><i data-lucide="youtube"></i></a>
+    </div>
+  
+  <div class="footer-bottom">
+  ©2025 powerhouse LLC. All rights reserved.
+</div>
+
+
+  <section>
+
+
+
+
+  <!-- JS -->
+<script>
+        let currentStep = 1;
+        let selectedGoal = null;
+        let selectedIntensity = null;
+        let currentPlan = null;
+
+        function nextStep() {
+            if (currentStep === 1) {
+                const weight = document.getElementById('select_goal_weight').value;
+                const height = document.getElementById('select_goal_height').value;
+                
+                if (!weight || !height) {
+                    alert('Please enter both weight and height');
+                    return;
+                }
+
+                if (weight < 30 || weight > 200) {
+                    alert('Please enter a valid weight (30-200 kg)');
+                    return;
+                }
+
+                if (height < 100 || height > 250) {
+                    alert('Please enter a valid height (100-250 cm)');
+                    return;
+                }
+            }
+
+            if (currentStep === 2 && !selectedGoal) {
+                alert('Please select a goal');
+                return;
+            }
+
+            if (currentStep === 3 && !selectedIntensity) {
+                alert('Please select an intensity level');
+                return;
+            }
+
+            if (currentStep < 5) {
+                document.querySelector(`.select_goal_step[data-step="${currentStep}"]`).classList.remove('active');
+                currentStep++;
+                document.querySelector(`.select_goal_step[data-step="${currentStep}"]`).classList.add('active');
+                updateProgress();
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 1) {
+                document.querySelector(`.select_goal_step[data-step="${currentStep}"]`).classList.remove('active');
+                currentStep--;
+                document.querySelector(`.select_goal_step[data-step="${currentStep}"]`).classList.add('active');
+                updateProgress();
+            }
+        }
+
+        function updateProgress() {
+            document.querySelectorAll('.select_goal_progress_step').forEach((step, index) => {
+                if (index < currentStep) {
+                    step.classList.add('active');
+                } else {
+                    step.classList.remove('active');
+                }
+            });
+        }
+
+        function selectGoal(goal) {
+            document.querySelectorAll('.select_goal_step[data-step="2"] .select_goal_option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            event.target.closest('.select_goal_option').classList.add('selected');
+            selectedGoal = goal;
+            document.getElementById('goal_next_btn').disabled = false;
+        }
+
+        function selectIntensity(intensity) {
+            document.querySelectorAll('.select_goal_step[data-step="3"] .select_goal_option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            event.target.closest('.select_goal_option').classList.add('selected');
+            selectedIntensity = intensity;
+            document.getElementById('intensity_next_btn').disabled = false;
+        }
+
+        async function loadPlan() {
+            const weight = document.getElementById('select_goal_weight').value;
+            const height = document.getElementById('select_goal_height').value;
+
+            // Hide current step
+            document.querySelector(`.select_goal_step[data-step="3"]`).classList.remove('active');
+            
+            // Show loading
+            document.getElementById('loading').classList.add('show');
+
+            try {
+                const response = await fetch('/get-fitness-plan', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        weight: weight,
+                        height: height,
+                        goal: selectedGoal,
+                        intensity: selectedIntensity
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    currentPlan = data.plan;
+                    displayPlan(data.plan);
+                    
+                    // Hide loading
+                    document.getElementById('loading').classList.remove('show');
+                    
+                    // Show plan
+                    currentStep = 4;
+                    document.querySelector(`.select_goal_step[data-step="4"]`).classList.add('active');
+                    updateProgress();
+                } else {
+                    alert(data.message || 'Failed to load plan');
+                    // Go back to step 3
+                    document.getElementById('loading').classList.remove('show');
+                    document.querySelector(`.select_goal_step[data-step="3"]`).classList.add('active');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Failed to load plan. Please try again.');
+                document.getElementById('loading').classList.remove('show');
+                document.querySelector(`.select_goal_step[data-step="3"]`).classList.add('active');
+            }
+        }
+
+        function displayPlan(plan) {
+    const planDisplay = document.getElementById('plan_display');
+    
+    let html = `
+        <!-- DIET SECTION -->
+        <div class="select_goal_plan_section">
+            <h3 class="select_goal_plan_section_title">🍽️ Diet Plan</h3>
+            
+            <div style="background: #f0f4ff; padding: 15px; border-radius: 10px; margin-bottom: 20px;">
+                <p><strong>Overview:</strong> ${plan.diet_plan.overview}</p>
+                <p><strong>Calories:</strong> ${plan.diet_plan.calorie_target}</p>
+                <p><strong>Macros:</strong> ${plan.diet_plan.macros}</p>
+                <p><strong>Hydration:</strong> ${plan.diet_plan.hydration}</p>
+            </div>
+
+            <h4>📅 Meal Schedule:</h4>
+            <div style="background: white; border-radius: 10px; overflow: hidden; margin-bottom: 20px;">
+                ${plan.diet_plan.meal_schedule.map(meal => {
+                    const [time, details] = meal.split(':');
+                    return `
+                        <div style="padding: 15px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between;">
+                            <strong style="color: #667eea;">${time}</strong>
+                            <span>${details}</span>
+                        </div>
+                    `;
+                }).join('')}
+            </div>
+
+            <h4>🇮🇳 Indian Foods (${plan.diet_plan.indian_foods.length} options):</h4>
+            <ul class="select_goal_plan_list">
+                ${plan.diet_plan.indian_foods.map(food => `<li>🍛 ${food}</li>`).join('')}
+            </ul>
+            
+            <h4>🌎 Western Foods (${plan.diet_plan.western_foods.length} options):</h4>
+            <ul class="select_goal_plan_list">
+                ${plan.diet_plan.western_foods.map(food => `<li>🍽️ ${food}</li>`).join('')}
+            </ul>
+
+            <p style="margin-top: 20px;"><strong>💊 Supplements:</strong> ${plan.diet_plan.supplements}</p>
+        </div>
+
+        <!-- WORKOUT SECTION -->
+        <div class="select_goal_plan_section">
+            <h3 class="select_goal_plan_section_title">💪 Workout Plan</h3>
+            
+            <div style="background: #f0f4ff; padding: 15px; border-radius: 10px; margin-bottom: 20px;">
+                <p><strong>Overview:</strong> ${plan.workout_plan.overview}</p>
+                <p><strong>Frequency:</strong> ${plan.workout_plan.frequency}</p>
+                <p><strong>Rest:</strong> ${plan.workout_plan.rest_between_sets}</p>
+            </div>
+            
+            <h4>📅 Weekly Schedule:</h4>
+            ${plan.workout_plan.weekly_schedule.map((day, i) => `
+                <div style="background: white; padding: 15px; margin: 10px 0; border-radius: 10px; border-left: 4px solid #667eea;">
+                    <strong>${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][i]}:</strong> ${day}
+                </div>
+            `).join('')}
+
+            <div style="background: #fff3cd; padding: 15px; border-radius: 10px; margin-top: 20px;">
+                <strong>📈 Progression:</strong> ${plan.workout_plan.progression}
+            </div>
+        </div>
+    `;
+    
+    planDisplay.innerHTML = html;
+}
+
+        async function saveGoal() {
+            const title = document.getElementById('select_goal_title').value.trim();
+            const duration = document.getElementById('select_goal_duration').value;
+            const weight = document.getElementById('select_goal_weight').value;
+            const height = document.getElementById('select_goal_height').value;
+
+            if (!title) {
+                alert('Please enter a goal title');
+                return;
+            }
+
+            if (!duration || duration < 1 || duration > 52) {
+                alert('Please enter a valid duration (1-52 weeks)');
+                return;
+            }
+
+            try {
+                const response = await fetch('/save-fitness-goal', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        goal_title: title,
+                        duration_weeks: parseInt(duration),
+                        weight: weight,
+                        height: height,
+                        goal_type: selectedGoal,
+                        intensity: selectedIntensity,
+                        plan: currentPlan
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    alert('Goal saved successfully! 🎉');
+                    window.location.href = '/dashboard';
+                } else {
+                    alert(data.message || 'Failed to save goal');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Failed to save goal. Please try again.');
+            }
+        }
+
+        // Initialize
+        updateProgress();
+    </script>
+</body>
+</html>
